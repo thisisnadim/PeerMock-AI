@@ -424,3 +424,37 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+
+.env
+.env.*
+!.env.example
+
+**/bin/
+**/obj/
+**/TestResults/
+
+.vs/
+.idea/
+.DS_Store
+
+*.user
+*.suo
+*.pfx
+*.pem
+*.key
+
+node_modules/
+dist/
+coverage/
+
+logs/
+*.log
+
+*.postman_environment.json
+
+appsettings.Local.json
+appsettings.*.Local.json
+
+docker-compose.override.yml
+compose.override.yaml
