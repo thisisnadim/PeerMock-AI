@@ -1,0 +1,6 @@
+@PeerMock.API_HostAddress = http://localhost:5040
+
+GET {{PeerMock.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
