@@ -20,6 +20,11 @@ namespace PeerMock.BLL
                 cfg => { },
                 typeof(DependencyInjection).Assembly);
 
+            services.AddScoped<IJobService, JobService>();
+            services.AddScoped<IJobApplicationService, JobApplicationService>();
+            services.AddScoped<IInterviewSlotService, InterviewSlotService>();
+            services.AddScoped<IInterviewBookingService, InterviewBookingService>();    
+
             return services;
         }
     }

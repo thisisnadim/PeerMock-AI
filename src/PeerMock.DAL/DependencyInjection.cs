@@ -18,7 +18,12 @@ namespace PeerMock.DAL
             services.AddHealthChecks()
                 .AddDbContextCheck<ApplicationDbContext>();
 
-            services.AddScoped<IWalletRepository, WalletRepository>();    
+            services.AddScoped<IWalletRepository, WalletRepository>();
+
+            services.AddScoped<IJobRepository, JobRepository>();
+            services.AddScoped<IJobApplicationRepository, JobApplicationRepository>();
+            services.AddScoped<IInterviewSlotRepository, InterviewSlotRepository>();
+            services.AddScoped<IInterviewBookingRepository, InterviewBookingRepository>();    
 
             return services;
         }
