@@ -35,4 +35,9 @@ export ConnectionStrings__DefaultConnection="Host=127.0.0.1;Port=${POSTGRES_PORT
 export ASPNETCORE_ENVIRONMENT=Development
 export ASPNETCORE_URLS="http://127.0.0.1:${API_PORT}"
 
+export Jwt__Key="${JWT_KEY:?JWT_KEY is required}"
+export Jwt__Issuer="${JWT_ISSUER:-PeerMock.API}"
+export Jwt__Audience="${JWT_AUDIENCE:-PeerMock.Client}"
+export Jwt__ExpirationMinutes="${JWT_EXPIRATION_MINUTES:-60}"
+
 dotnet run --project src/PeerMock.API --no-launch-profile

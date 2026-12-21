@@ -35,6 +35,11 @@ services:
       ASPNETCORE_HTTP_PORTS: "8080"
       ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
 
+      Jwt__Key: "${JWT_KEY:?JWT_KEY is required}"
+      Jwt__Issuer: "${JWT_ISSUER:-PeerMock.API}"
+      Jwt__Audience: "${JWT_AUDIENCE:-PeerMock.Client}"
+      Jwt__ExpirationMinutes: "${JWT_EXPIRATION_MINUTES:-60}"
+
     ports:
       - "127.0.0.1:${API_PORT:-5050}:8080"
 
