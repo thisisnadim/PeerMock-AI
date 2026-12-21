@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
+using PeerMock.API.Extensions;
 using PeerMock.BLL;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +12,8 @@ var connectionString = builder.Configuration
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+
+builder.Services.AddPeerMockAuthentication(builder.Configuration);
 builder.Services.AddAuthorization();
 
 builder.Services.AddBusinessLogic(connectionString);
@@ -22,6 +25,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

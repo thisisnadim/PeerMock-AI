@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using PeerMock.DAL.Data;
+using PeerMock.DAL.Interfaces;
+using PeerMock.DAL.Repositories;
 
 namespace PeerMock.DAL
 {
@@ -15,6 +17,8 @@ namespace PeerMock.DAL
 
             services.AddHealthChecks()
                 .AddDbContextCheck<ApplicationDbContext>();
+
+            services.AddScoped<IWalletRepository, WalletRepository>();    
 
             return services;
         }
