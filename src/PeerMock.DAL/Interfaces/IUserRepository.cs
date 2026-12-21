@@ -1,18 +1,24 @@
 using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 using PeerMock.DAL.Models;
 
 namespace PeerMock.DAL.Interfaces
 {
     public interface IUserRepository
     {
-        Task<User?> GetUserById(Guid id);
+        Task<User?> GetUserByIdAsync(Guid id, CancellationToken ct);
 
-        Task<User?> GetUserByEmail(string email);
+        Task<User?> GetUserByEmailAsync(string email, CancellationToken ct);
 
-        Task<bool> EmailExists(string email);
+        Task<bool> EmailExistsAsync(string email, CancellationToken ct);
 
-        Task CreateUser(User user, UserProfile profile, Wallet wallet);
+        Task CreateUserAsync(User user, UserProfile profile,
+            Wallet wallet, CancellationToken ct);
+
+        Task<UserProfile?> GetProfileByUserIdAsync(Guid userId,
+            CancellationToken ct);
+
+        Task UpdateProfileAsync(UserProfile profile, CancellationToken ct);
     }
 }
