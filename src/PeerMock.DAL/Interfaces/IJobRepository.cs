@@ -17,5 +17,10 @@ namespace PeerMock.DAL.Interfaces
         Task<bool> TryUpdateAsync(JobPosting job, CancellationToken ct);
 
         Task<bool> TryDeleteAsync(JobPosting job, CancellationToken ct);
+
+
+        Task<Guid?> GetInterviewerCompanyIdAsync(
+        Guid interviewerId,
+        CancellationToken ct);
     }
 }

@@ -86,5 +86,18 @@ namespace PeerMock.DAL.Repositories
             return await RepositoryWriteHelper
                 .TrySaveAsync(_context, ct);
         }
+
+        public async Task<Guid?> GetInterviewerCompanyIdAsync(
+              Guid interviewerId,
+              CancellationToken ct)
+             {
+              return await _context.Set<User>()
+                 .AsNoTracking()
+                 .Where(u =>
+                  u.Id == interviewerId &&
+                  u.Role == "Interviewer")
+                 .Select(u => u.CompanyId)
+                .FirstOrDefaultAsync(ct);
+             }
     }
 }
