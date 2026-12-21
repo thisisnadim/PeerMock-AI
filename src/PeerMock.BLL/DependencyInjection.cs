@@ -16,6 +16,10 @@ namespace PeerMock.BLL
             services.AddScoped<IWalletService, WalletService>();
             services.AddScoped<IRewardWriter, RewardWriter>();
 
+            services.AddAutoMapper(
+                cfg => { },
+                typeof(DependencyInjection).Assembly);
+
             return services;
         }
     }
