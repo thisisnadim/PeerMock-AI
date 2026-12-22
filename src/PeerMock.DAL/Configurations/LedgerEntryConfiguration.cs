@@ -17,6 +17,11 @@ namespace PeerMock.DAL.Configurations
                 .WithMany()
                 .HasForeignKey(e => e.WalletId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            builder.HasOne<Evaluation>()
+                .WithOne()
+                .HasForeignKey<LedgerEntry>(e => e.EvaluationId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }
