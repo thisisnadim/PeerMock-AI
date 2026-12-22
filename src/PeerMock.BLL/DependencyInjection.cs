@@ -34,6 +34,8 @@ namespace PeerMock.BLL
 
             services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
+            services.AddScoped<IAssessmentService, AssessmentService>();
+
             return services;
         }
     }

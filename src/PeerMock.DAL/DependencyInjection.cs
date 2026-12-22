@@ -26,7 +26,10 @@ namespace PeerMock.DAL
             services.AddScoped<IInterviewBookingRepository, InterviewBookingRepository>(); 
 
             services.AddScoped<IUserRepository, UserRepository>();
-            services.AddScoped<ICompanyRepository, CompanyRepository>();   
+            services.AddScoped<ICompanyRepository, CompanyRepository>();
+
+
+            services.AddScoped<IAssessmentRepository, AssessmentRepository>();
 
             return services;
         }
